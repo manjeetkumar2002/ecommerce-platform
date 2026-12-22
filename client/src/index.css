@@ -1,0 +1,19 @@
+:root[data-theme='dark'] .product-card-home .btn-outline-dark {
+  border-color: var(--text);
+  color: var(--text);
+}
+
+:root[data-theme='dark'] .product-card-home .btn-outline-dark:hover,
+:root[data-theme='dark'] .product-card-home .btn-outline-dark:focus {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--surface);
+}
+
+:root[data-theme='dark'] .pixelmart-navbar .navbar-toggler {
+  border-color: var(--text);
+}
+
+:root[data-theme='dark'] .pixelmart-navbar .navbar-toggler-icon {
+  filter: invert(1);
+}

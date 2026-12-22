@@ -9,28 +9,32 @@ import ProductCard from '../components/product/ProductCard.jsx'
 
 const products = [
   {
+    id: 'modern-layered-jacket',
     image: fashionModel,
     category: 'Streetwear',
     name: 'Modern Layered Jacket',
-    price: '$79',
+    price: 79,
   },
   {
+    id: 'everyday-comfort-set',
     image: fashionHero,
     category: 'Activewear',
     name: 'Everyday Comfort Set',
-    price: '$64',
+    price: 64,
   },
   {
+    id: 'curated-wardrobe-edit',
     image: storeImage,
     category: 'Essentials',
     name: 'Curated Wardrobe Edit',
-    price: '$89',
+    price: 89,
   },
   {
+    id: 'statement-weekend-look',
     image: fashionModel,
     category: 'Accessories',
     name: 'Statement Weekend Look',
-    price: '$54',
+    price: 54,
   },
 ]
 
