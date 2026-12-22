@@ -25,7 +25,7 @@ function Hero() {
 
         .fashion-hero .hero-title {
           color: var(--text);
-          font-size: clamp(5rem, 13vw, 11.5rem);
+          font-size: clamp(3.5rem, 12vw, 11.5rem);
           font-weight: 900;
           letter-spacing: -0.07em;
           line-height: 0.78;
@@ -106,7 +106,7 @@ function Hero() {
           }
 
           .fashion-hero .hero-title {
-            font-size: clamp(4.5rem, 18vw, 8rem);
+            font-size: clamp(3.5rem, 12vw, 8rem);
             margin-top: 3.5rem;
           }
 
@@ -142,7 +142,7 @@ function Hero() {
           }
 
           .fashion-hero .hero-title {
-            font-size: 19vw;
+            font-size: clamp(2.25rem, 12vw, 5rem);
             margin-top: 3.75rem;
           }
 
