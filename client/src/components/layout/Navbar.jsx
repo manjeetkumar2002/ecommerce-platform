@@ -1,4 +1,5 @@
 import { useTheme } from '../../context/useTheme.js'
+import profileAvatar from '../../assets/images/profile-avatar.svg'
 
 function Navbar() {
   const { theme, toggleTheme } = useTheme()
@@ -55,6 +56,58 @@ function Navbar() {
         .theme-toggle:hover {
           background: var(--text);
           color: var(--surface);
+        }
+
+        .profile-dropdown-toggle {
+          border: 2px solid transparent;
+          border-radius: 50%;
+          height: 2.7rem;
+          padding: 0;
+          transition: border-color 0.2s ease;
+          width: 2.7rem;
+        }
+
+        .profile-dropdown-toggle:hover,
+        .profile-dropdown-toggle:focus {
+          border-color: #ff5a36;
+          box-shadow: none;
+        }
+
+        .profile-dropdown-toggle::after {
+          display: none;
+        }
+
+        .profile-avatar {
+          border-radius: 50%;
+          height: 100%;
+          object-fit: cover;
+          width: 100%;
+        }
+
+        .profile-dropdown-menu {
+          background: var(--card);
+          border: 1px solid var(--border);
+          border-radius: 0.85rem;
+          box-shadow: 0 12px 35px rgba(25, 25, 25, 0.16);
+          min-width: 11rem;
+          padding: 0.45rem;
+        }
+
+        .profile-dropdown-menu .dropdown-item {
+          border-radius: 0.55rem;
+          color: var(--text);
+          font-weight: 600;
+          padding: 0.65rem 0.85rem;
+        }
+
+        .profile-dropdown-menu .dropdown-item:hover,
+        .profile-dropdown-menu .dropdown-item:focus {
+          background: var(--surface);
+          color: #ff5a36;
+        }
+
+        .profile-dropdown-menu .dropdown-divider {
+          border-color: var(--border);
         }
       `}</style>
 
@@ -125,12 +178,36 @@ function Navbar() {
               <a className="btn btn-outline-dark" href="/cart">
                 Cart
               </a>
-              <a className="btn btn-outline-dark" href="/login">
-                Login
-              </a>
-              <a className="btn btn-danger" href="/register">
-                Register
-              </a>
+              <div className="dropdown">
+                <button
+                  type="button"
+                  className="btn profile-dropdown-toggle dropdown-toggle"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  aria-label="Open profile menu"
+                >
+                  <img
+                    className="profile-avatar"
+                    src={profileAvatar}
+                    alt="User profile"
+                  />
+                </button>
+                <ul className="dropdown-menu dropdown-menu-end profile-dropdown-menu">
+                  <li>
+                    <a className="dropdown-item" href="/profile">
+                      Profile
+                    </a>
+                  </li>
+                  <li>
+                    <hr className="dropdown-divider" />
+                  </li>
+                  <li>
+                    <a className="dropdown-item" href="/login">
+                      Logout
+                    </a>
+                  </li>
+                </ul>
+              </div>
             </div>
           </div>
         </div>
