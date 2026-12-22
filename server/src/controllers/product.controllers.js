@@ -1,15 +1,18 @@
-const Product = require("../models/Product.model.js")
-// 1. Request mein kya aa raha hai?
-//         ↓
-// 2. Kya input valid hai?
-//         ↓
-// 3. User ko permission hai?
-//         ↓
-// 4. Database se kya chahiye?
-//         ↓
-// 5. Database mein kya operation karna hai?
-//         ↓
-// 6. Client ko kya response dena hai?
+const mongoose = require("mongoose");
+const Product = require("../models/Product.model.js");
+
+const createSlug = (name) => {
+  return name
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+};
+
+const isValidProductId = (id) => {
+  return mongoose.isValidObjectId(id);
+};
+
 const createProduct = async (req, res) => {
   try {
     const {
@@ -28,120 +31,335 @@ const createProduct = async (req, res) => {
       isFeatured
     } = req.body;
 
-    const seller = req.body.user._id
-    req.body.seller = seller
-    if(!name || !description || !price || !quantity){
-        res.status(400).json({
-          success:false,
-          message:"Some Fields are missing"
-        })
+    if (
+      !name ||
+      !description ||
+      price === undefined ||
+      quantity === undefined
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "Name, description, price, and quantity are required"
+      });
     }
 
-    const product = await Product.create(req.body)
-    if(!product){
-        res.status("Some error occur")
+    if (!req.user || !["seller", "admin"].includes(req.user.role)) {
+      return res.status(403).json({
+        success: false,
+        message: "Only sellers and admins can create products"
+      });
     }
-    res.status(201).json({
-        message:"Product created Successfully",
-        product
-    })
+
+    const slug = createSlug(name);
+    if (!slug) {
+      return res.status(400).json({
+        success: false,
+        message: "A valid product name is required"
+      });
+    }
+
+    const product = await Product.create({
+      name,
+      slug,
+      description,
+      price,
+      comparePrice,
+      costPerItem,
+      barcode,
+      quantity,
+      images,
+      category,
+      subcategory,
+      tags,
+      attributes,
+      isFeatured,
+      seller: req.user._id
+    });
+
+    return res.status(201).json({
+      success: true,
+      message: "Product created successfully",
+      product
+    });
   } catch (error) {
-    res.status(500).json({
-      success:false,
-      message:"Internal Server Error"
-    })
+    if (error.code === 11000) {
+      return res.status(409).json({
+        success: false,
+        message: "A product with this name already exists"
+      });
+    }
+
+    if (error.name === "ValidationError") {
+      return res.status(400).json({
+        success: false,
+        message: error.message
+      });
+    }
+
+    return res.status(500).json({
+      success: false,
+      message: "Internal Server Error"
+    });
   }
 };
 
-const getAllProducts = async (req,res) => {
+const getAllProducts = async (req, res) => {
   try {
-    const products = await Product.find()
-    res.status(200).json({
-      success:false,
-      products,
-      message:"Products fetch successfully"
-    })
-  } catch (error) {
-    res.status(500).json({
-      success:false,
-      message:"Internal Server Error"
-    })
-  }
-}
+    const filter = { isActive: true };
 
-const getFeaturedProducts = async (req,res) => {
-  try {
-    const products = await Product.find({isFeatured:true})
-    res.status(200).json({
-      success:false,
-      products,
-      message:"Featured Product fetch successfully"
-    })
-  } catch (error) {
-    res.status(500).json({
-      success:false,
-      message:"Internal Server Error"
-    })
-  }
-}
-
-const searchProduct = async (req,res) => {
-  
-}
-const getProductById = async(req,res)=>{
-  try {
-    const {id} = req.params;
-    if(!id){
-      res.status(400).json({
-        message:"Id is missing"
-      })
+    if (req.query.category) {
+      filter.category = req.query.category;
     }
+
+    if (req.query.featured !== undefined) {
+      filter.isFeatured = req.query.featured === "true";
+    }
+
+    const products = await Product.find(filter);
+
+    return res.status(200).json({
+      success: true,
+      products,
+      message: "Products fetched successfully"
+    });
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: "Internal Server Error"
+    });
+  }
+};
+
+const getFeaturedProducts = async (req, res) => {
+  try {
+    const products = await Product.find({
+      isActive: true,
+      isFeatured: true
+    });
+
+    return res.status(200).json({
+      success: true,
+      products,
+      message: "Featured products fetched successfully"
+    });
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: "Internal Server Error"
+    });
+  }
+};
+
+const searchProduct = async (req, res) => {
+  try {
+    const query = req.query.q?.trim();
+
+    if (!query) {
+      return res.status(400).json({
+        success: false,
+        message: "Search query is required"
+      });
+    }
+
+    const products = await Product.find({
+      isActive: true,
+      $or: [
+        { name: { $regex: query, $options: "i" } },
+        { description: { $regex: query, $options: "i" } },
+        { tags: { $regex: query, $options: "i" } }
+      ]
+    });
+
+    return res.status(200).json({
+      success: true,
+      products,
+      message: "Products fetched successfully"
+    });
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: "Internal Server Error"
+    });
+  }
+};
+
+const getProductById = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    if (!isValidProductId(id)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid product ID"
+      });
+    }
+
     const product = await Product.findById(id);
 
-    if(!product){
-      res.status(400).json({
-        message:"Product not found"
-      })
+    if (!product) {
+      return res.status(404).json({
+        success: false,
+        message: "Product not found"
+      });
     }
 
-    res.status(200).json({
-      success:true,
+    return res.status(200).json({
+      success: true,
       product,
-      message:"Product found successfully"
-    })
+      message: "Product found successfully"
+    });
   } catch (error) {
-    res.status(500).json({
-      success:false,
-      message:"Internal Server Error"
-    })
+    return res.status(500).json({
+      success: false,
+      message: "Internal Server Error"
+    });
   }
-}
+};
 
-const updateProductById = async(req,res)=>{
-
-}
-
-const deleteProductById = async(req,res)=>{
+const updateProductById = async (req, res) => {
   try {
-    const {id} = req.params;
-    if(!id){
-      res.status(400).json({
-        message:"Id is missing"
-      })
+    const { id } = req.params;
+
+    if (!isValidProductId(id)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid product ID"
+      });
     }
+
+    const product = await Product.findById(id);
+    if (!product) {
+      return res.status(404).json({
+        success: false,
+        message: "Product not found"
+      });
+    }
+
+    if (
+      !req.user ||
+      (req.user.role !== "admin" &&
+        product.seller.toString() !== req.user._id.toString())
+    ) {
+      return res.status(403).json({
+        success: false,
+        message: "You cannot update this product"
+      });
+    }
+
+    const allowedFields = [
+      "name",
+      "description",
+      "price",
+      "comparePrice",
+      "costPerItem",
+      "barcode",
+      "quantity",
+      "images",
+      "category",
+      "subcategory",
+      "tags",
+      "attributes",
+      "isActive",
+      "isFeatured"
+    ];
+
+    const updates = {};
+    for (const field of allowedFields) {
+      if (req.body[field] !== undefined) {
+        updates[field] = req.body[field];
+      }
+    }
+
+    if (updates.name) {
+      updates.slug = createSlug(updates.name);
+    }
+
+    const updatedProduct = await Product.findByIdAndUpdate(
+      id,
+      updates,
+      {
+        new: true,
+        runValidators: true
+      }
+    );
+
+    return res.status(200).json({
+      success: true,
+      product: updatedProduct,
+      message: "Product updated successfully"
+    });
+  } catch (error) {
+    if (error.code === 11000) {
+      return res.status(409).json({
+        success: false,
+        message: "A product with this name already exists"
+      });
+    }
+
+    if (error.name === "ValidationError") {
+      return res.status(400).json({
+        success: false,
+        message: error.message
+      });
+    }
+
+    return res.status(500).json({
+      success: false,
+      message: "Internal Server Error"
+    });
+  }
+};
+
+const deleteProductById = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    if (!isValidProductId(id)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid product ID"
+      });
+    }
+
+    const product = await Product.findById(id);
+    if (!product) {
+      return res.status(404).json({
+        success: false,
+        message: "Product not found"
+      });
+    }
+
+    if (
+      !req.user ||
+      (req.user.role !== "admin" &&
+        product.seller.toString() !== req.user._id.toString())
+    ) {
+      return res.status(403).json({
+        success: false,
+        message: "You cannot delete this product"
+      });
+    }
+
     await Product.findByIdAndDelete(id);
 
-    res.status(200).json({
-      success:true,
-      message:"Product found successfully"
-    })
+    return res.status(200).json({
+      success: true,
+      message: "Product deleted successfully"
+    });
   } catch (error) {
-    res.status(500).json({
-      success:false,
-      message:"Internal Server Error"
-    })
+    return res.status(500).json({
+      success: false,
+      message: "Internal Server Error"
+    });
   }
-}
+};
 
-
-module.exports = {createProduct,getAllProducts,getFeaturedProducts,searchProduct,getProductById,updateProductById,deleteProductById}
+module.exports = {
+  createProduct,
+  getAllProducts,
+  getFeaturedProducts,
+  searchProduct,
+  getProductById,
+  updateProductById,
+  deleteProductById
+};
