@@ -1,6 +1,26 @@
 import '../assets/styles/auth.css'
-
+import { loginUser } from '../features/auth/authThunk'
+import {useDispatch,useSelector} from "react-redux"
+import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 function Login() {
+  const dispatch = useDispatch()
+  const navigate = useNavigate()
+  const {loading,error} = useSelector(state=>state.auth)
+  const [email,setEmail] = useState("")
+  const [password,setPassword] = useState("")
+
+  
+  const handleSubmit = async (e)=>{
+    e.preventDefault()
+    try {
+      const result = await dispatch(loginUser({email,password}))
+      console.log("Login successfull ",result)
+      navigate("/")
+    } catch (error) {
+      console.log(error)
+    }
+  }
   return (
     <main className="auth-page auth-page--login d-flex align-items-center py-5">
       <div className="container">
@@ -14,7 +34,7 @@ function Login() {
                   Sign in to continue your shopping journey.
                 </p>
 
-                <form>
+                <form onSubmit={handleSubmit}>
                   <div className="mb-3">
                     <label htmlFor="email" className="form-label fw-semibold">
                       Email Address
@@ -24,6 +44,7 @@ function Login() {
                       className="form-control"
                       id="email"
                       placeholder="Enter your email"
+                      onChange={(e)=>setEmail(e.target.value)}
                     />
                   </div>
 
@@ -36,6 +57,7 @@ function Login() {
                       className="form-control"
                       id="password"
                       placeholder="Enter your password"
+                      onChange={(e)=>setPassword(e.target.value)}
                     />
                   </div>
 
@@ -53,9 +75,10 @@ function Login() {
                     <a href="/forgot-password">Forgot password?</a>
                   </div>
 
-                  <button type="submit" className="btn btn-danger w-100">
-                    Login
+                  <button disabled={loading} type="submit" className="btn btn-danger w-100">
+                     {loading ? "Logging in..." : "Login"}
                   </button>
+                   {error && <p className='text-danger'>{error}</p>}
                 </form>
 
                 <p className="text-center mt-4 mb-0">

@@ -20,6 +20,9 @@ const getSafeUser = (user) => {
     return safeUser;
 };
 
+// Registers a new user.
+// It validates the input, checks for an existing email, hashes the password,
+// creates the user, and stores a login token in an HTTP-only cookie.
 const register = async(req,res)=>{
     try {
         const {name,email,password} = req.body;
@@ -74,6 +77,8 @@ const register = async(req,res)=>{
     }
 }
 
+// Logs an existing user in.
+// It checks the email and password, then creates a login token cookie.
 const login = async(req,res)=>{
     try {
         const {email,password} = req.body;
@@ -122,6 +127,8 @@ const login = async(req,res)=>{
     }
 }
 
+// Logs the current user out.
+// It checks for a token cookie and removes it from the browser.
 const logout = async(req,res)=>{
     try {
         const {token} = req.cookies
@@ -152,6 +159,9 @@ const logout = async(req,res)=>{
 // 5.Frontend wo Naya Password + Token server ko bhejta hai.
 
 // 6.Server check karta hai ki token valid hai aur expired toh nahi, agar sab sahi hai toh password update kar deta hai.
+// Starts the forgot-password process.
+// It creates a temporary reset token, saves its hashed version in the database,
+// and sends the original token to the user's email.
 const forgetPassword = async(req,res)=>{
     let user;
 
@@ -221,6 +231,8 @@ const forgetPassword = async(req,res)=>{
 }
 
 //Jab user email se link click karega, toh frontend is API ko call karega with new password.
+// Resets a user's password using the token from the email link.
+// It checks that the token is valid and not expired before saving a new password.
 const resetPassword = async(req,res)=>{
     try {
         const token = req.params.token

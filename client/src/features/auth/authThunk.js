@@ -1,0 +1,55 @@
+import {createAsyncThunk} from "@reduxjs/toolkit"
+import api from "../../services/api"
+
+// POST /api/auth/register
+// POST /api/auth/login
+// POST /api/auth/logout
+// POST /api/auth/forget-password
+// PUT  /api/auth/reset-password/:token
+export const loginUser = createAsyncThunk(
+    "auth/loginUser",
+    async (credentials,{rejectWithValue}) => {
+        try {
+            const response = await api.post("/auth/login",credentials);
+            console.log("login response :",response.data)
+            return response.data;
+        } catch (error) {
+            return rejectWithValue(
+                error.response?.data?.message || "Login failed"
+            )
+        }
+    }
+
+)
+
+export const registerUser = createAsyncThunk(
+    "auth/registerUser",
+    async (userData,{rejectWithValue})=>{
+        try {
+            const response = await api.post("/auth/register",userData);
+            console.log("register response : ",response.data);
+            return response.data
+        } catch (error) {
+            return rejectWithValue(
+                error.response?.data?.message || "Registration failed"
+            )            
+        }
+    }
+)
+
+export const logoutUser = createAsyncThunk(
+    "auth/logoutUser",
+    async (_,{rejectWithValue})=>{
+        try {
+            const response = await api.post("/auth/logout")
+            console.log("logout response : ",response.data);
+            return response.data
+        } catch (error) {
+            return rejectWithValue(
+                error.response.data.message || "Logout failed"
+            )
+        }
+       
+    }
+)
+

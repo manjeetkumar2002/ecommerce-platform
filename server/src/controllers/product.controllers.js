@@ -13,6 +13,8 @@ const isValidProductId = (id) => {
   return mongoose.isValidObjectId(id);
 };
 
+// Creates a new product for a logged-in seller or admin.
+// It checks the input, creates a slug from the name, and saves the seller ID.
 const createProduct = async (req, res) => {
   try {
     const {
@@ -103,6 +105,8 @@ const createProduct = async (req, res) => {
   }
 };
 
+// Gets all active products.
+// The category and featured filters are optional.
 const getAllProducts = async (req, res) => {
   try {
     const filter = { isActive: true };
@@ -130,6 +134,7 @@ const getAllProducts = async (req, res) => {
   }
 };
 
+// Gets only products that are active and marked as featured.
 const getFeaturedProducts = async (req, res) => {
   try {
     const products = await Product.find({
@@ -150,6 +155,8 @@ const getFeaturedProducts = async (req, res) => {
   }
 };
 
+// Searches active products by name, description, or tags.
+// A search query is required in the "q" query parameter.
 const searchProduct = async (req, res) => {
   try {
     const query = req.query.q?.trim();
@@ -183,6 +190,8 @@ const searchProduct = async (req, res) => {
   }
 };
 
+// Finds one product using its MongoDB ID.
+// It returns a 400 response for an invalid ID and a 404 response if not found.
 const getProductById = async (req, res) => {
   try {
     const { id } = req.params;
@@ -216,6 +225,8 @@ const getProductById = async (req, res) => {
   }
 };
 
+// Updates an existing product.
+// Only the product seller or an admin can update it.
 const updateProductById = async (req, res) => {
   try {
     const { id } = req.params;
@@ -310,6 +321,8 @@ const updateProductById = async (req, res) => {
   }
 };
 
+// Deletes an existing product.
+// Only the product seller or an admin can delete it.
 const deleteProductById = async (req, res) => {
   try {
     const { id } = req.params;
