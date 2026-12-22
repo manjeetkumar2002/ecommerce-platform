@@ -1,9 +1,16 @@
 import { useTheme } from '../../context/useTheme.js'
 import profileAvatar from '../../assets/images/profile-avatar.svg'
-
+import { useDispatch } from 'react-redux'
+import { logoutUser } from '../../features/auth/authThunk.js'
+import { useNavigate } from 'react-router-dom'
 function Navbar() {
   const { theme, toggleTheme } = useTheme()
-
+  const navigate = useNavigate()
+  const dispatch = useDispatch()
+  const handleLogout = ()=>{
+    dispatch(logoutUser())
+    navigate("/login")
+  }
   return (
     <>
       <style>{`
@@ -202,9 +209,9 @@ function Navbar() {
                     <hr className="dropdown-divider" />
                   </li>
                   <li>
-                    <a className="dropdown-item" href="/login">
+                    <button onClick={handleLogout} className="dropdown-item" >
                       Logout
-                    </a>
+                    </button>
                   </li>
                 </ul>
               </div>

@@ -1,5 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { loginUser,registerUser,logoutUser } from "./authThunk";
+import { loginUser,registerUser,logoutUser,isAuth } from "./authThunk";
 
 
 const initialState = {
@@ -43,6 +43,34 @@ const authSlice = createSlice({
             state.isAuthenticated=true;
         })
         .addCase(loginUser.rejected,(state,action)=>{
+            state.loading=false;
+            state.error=action.payload;
+        })
+        .addCase(logoutUser.pending,(state)=>{
+            state.loading=true;
+            state.error=null;
+        })
+        .addCase(logoutUser.fulfilled,(state,action)=>{
+            state.loading=false;
+            state.error=null;
+            state.user=null;
+            state.isAuthenticated=false;
+        })
+        .addCase(logoutUser.rejected,(state,action)=>{
+            state.loading=false;
+            state.error=action.payload;
+        })
+        .addCase(isAuth.pending,(state)=>{
+            state.loading=true;
+            state.error=null;
+        })
+        .addCase(isAuth.fulfilled,(state,action)=>{
+            state.loading=false;
+            state.error=null;
+            state.user=action.payload?.user;
+            state.isAuthenticated=true;
+        })
+        .addCase(isAuth.rejected,(state,action)=>{
             state.loading=false;
             state.error=action.payload;
         })

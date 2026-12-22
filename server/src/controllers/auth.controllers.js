@@ -275,7 +275,29 @@ const resetPassword = async(req,res)=>{
         return res.status(500).json({ message: error.message });
     }
 }
-module.exports = {register,login,logout,forgetPassword,resetPassword};
+
+const checkAuth = async(req,res)=>{
+    try {
+        const user = req.user
+        if (!user) {
+            return res.status(401).json({
+                success: false,
+                message: "User does not exist"
+            });
+        }
+        return res.status(200).json({
+            user:user,
+            success:true,
+            message:"User is authenticated"
+        })
+    } catch (error) {
+         return res.status(500).json({
+            success:false,
+            message: error.message
+        });
+    }
+}
+module.exports = {register,login,logout,forgetPassword,resetPassword,checkAuth};
 
 // POST /api/auth/forgot-password - Send reset email
 

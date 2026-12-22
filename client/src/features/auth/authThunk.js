@@ -6,6 +6,20 @@ import api from "../../services/api"
 // POST /api/auth/logout
 // POST /api/auth/forget-password
 // PUT  /api/auth/reset-password/:token
+
+export const isAuth = createAsyncThunk(
+    "auth/isAuth",
+    async(_,{rejectWithValue})=>{
+        try {
+            const response = await api.get("/auth/checkAuth")
+            return response.data
+        } catch (error) {
+            return rejectWithValue(
+                error.response?.data?.message || "Login failed"
+            )
+        }
+    }
+)
 export const loginUser = createAsyncThunk(
     "auth/loginUser",
     async (credentials,{rejectWithValue}) => {

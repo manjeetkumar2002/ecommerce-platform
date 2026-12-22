@@ -13,10 +13,18 @@ import Products from './pages/Products.jsx'
 import Profile from './pages/Profile.jsx'
 import Register from './pages/Register.jsx'
 import Wishlist from './pages/Wishlist.jsx'
-import { useSelector } from 'react-redux'
-
+import { useDispatch, useSelector } from 'react-redux'
+import { isAuth } from './features/auth/authThunk.js'
+import {useEffect} from "react"
 function App() {
   const {isAuthenticated} = useSelector(state=>state.auth)
+  const dispatch = useDispatch()
+  function checkAuth(){
+    dispatch(isAuth())
+  }
+  useEffect(()=>{
+    checkAuth()
+  },[])
   return (
     <BrowserRouter>
       <Routes>
@@ -26,13 +34,13 @@ function App() {
         <Route path="/categories" element={<Categories />} />
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
-        <Route path="/cart" element={<Cart />} />
+        <Route path="/cart" element={isAuthenticated ? <Cart /> : <Navigate to="/login" replace />} />
         <Route path="/checkout" element={isAuthenticated ? <Checkout /> : <Navigate to="/login" replace />} />
         <Route path="/wishlist" element={isAuthenticated ? <Wishlist /> : <Navigate to="/login" replace />} />
         <Route path="/orders" element={isAuthenticated ? <Orders /> : <Navigate to="/login" replace />} />
         <Route path="/profile" element={isAuthenticated ? <Profile /> : <Navigate to="/login" replace />} />
-        <Route path="/register" element={isAuthenticated ? <Register /> : <Navigate to="/login" replace />} />
-        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={isAuthenticated ?  <Navigate to="/" replace />:<Register /> } />
+        <Route path="/login" element={isAuthenticated ?  <Navigate to="/" replace />:<Login />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
