@@ -6,6 +6,7 @@ import Hero from '../components/Home/Hero.jsx'
 import Footer from '../components/layout/Footer.jsx'
 import Navbar from '../components/layout/Navbar.jsx'
 import ProductCard from '../components/product/ProductCard.jsx'
+import TrendingProducts from '../components/product/TrendingProducts.jsx'
 
 const products = [
   {
@@ -35,6 +36,39 @@ const products = [
     category: 'Accessories',
     name: 'Statement Weekend Look',
     price: 54,
+  },
+]
+
+const featuredCategories = [
+  {
+    name: 'Streetwear',
+    image: fashionModel,
+    alt: 'Modern streetwear collection',
+  },
+  {
+    name: 'Activewear',
+    image: fashionHero,
+    alt: 'Comfortable activewear collection',
+  },
+  {
+    name: 'Essentials',
+    image: storeImage,
+    alt: 'Curated wardrobe essentials',
+  },
+  {
+    name: 'Accessories',
+    image: fashionHero,
+    alt: 'Fashion accessories collection',
+  },
+  {
+    name: 'Everyday Edit',
+    image: fashionModel,
+    alt: 'Everyday fashion edit',
+  },
+  {
+    name: 'New Arrivals',
+    image: storeImage,
+    alt: 'New fashion arrivals',
   },
 ]
 
@@ -75,34 +109,16 @@ function Home() {
               </p>
             </div>
 
-            <div className="row g-4">
-              <div className="col-md-4">
-                <article className="category-card">
-                  <img src={fashionModel} alt="Modern streetwear collection" />
+            <div className="featured-category-grid">
+              {featuredCategories.map((category) => (
+                <article className="category-card" key={category.name}>
+                  <img src={category.image} alt={category.alt} />
                   <div className="category-card-content">
-                    <h3>Streetwear</h3>
-                    <a href="/products">Shop collection →</a>
+                    <h3>{category.name}</h3>
+                    <a href="/products">View more</a>
                   </div>
                 </article>
-              </div>
-              <div className="col-md-4">
-                <article className="category-card">
-                  <img src={fashionHero} alt="Comfortable activewear collection" />
-                  <div className="category-card-content">
-                    <h3>Activewear</h3>
-                    <a href="/products">Shop collection →</a>
-                  </div>
-                </article>
-              </div>
-              <div className="col-md-4">
-                <article className="category-card">
-                  <img src={storeImage} alt="Curated wardrobe essentials" />
-                  <div className="category-card-content">
-                    <h3>Essentials</h3>
-                    <a href="/products">Shop collection →</a>
-                  </div>
-                </article>
-              </div>
+              ))}
             </div>
           </div>
         </section>
@@ -131,6 +147,8 @@ function Home() {
             </div>
           </div>
         </section>
+
+        <TrendingProducts products={products} />
 
         <section className="story-section">
           <div className="row g-0 align-items-center">
