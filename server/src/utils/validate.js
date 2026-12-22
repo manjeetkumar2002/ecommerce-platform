@@ -1,12 +1,29 @@
-const validator = require("validator")
-const validate = (email,password)=>{
-    if(!validator.isEmail(email)){
-        throw new Error("Invalid Email");
-    }
+const validator = require("validator");
 
-    if(!validator.isStrongPassword(password)){
-        throw new Error("Weak Password");
-    }
-}
+const createValidationError = (message) => {
+    const error = new Error(message);
+    error.statusCode = 400;
+    return error;
+};
 
-module.exports = validate
+const validateEmail = (email) => {
+    if (!validator.isEmail(email)) {
+        throw createValidationError("Invalid Email");
+    }
+};
+
+const validatePassword = (password) => {
+    if (!validator.isStrongPassword(password)) {
+        throw createValidationError("Weak Password");
+    }
+};
+
+const validate = (email, password) => {
+    validateEmail(email);
+    validatePassword(password);
+};
+
+module.exports = {
+    validate,
+    validatePassword
+};

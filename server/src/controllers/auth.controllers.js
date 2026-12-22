@@ -1,9 +1,25 @@
 const bcrypt = require("bcrypt");
 const User = require("../models/User.model.js")
-const validate = require("../utils/validate.js")
+const { validate, validatePassword } = require("../utils/validate.js")
 const genToken = require("../utils/genToken.js")
 const crypto = require("crypto")
 const nodemailer = require("nodemailer");
+
+const cookieOptions = {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    maxAge: 24 * 60 * 60 * 1000
+};
+
+const getSafeUser = (user) => {
+    const safeUser = user.toObject();
+    delete safeUser.password;
+    delete safeUser.resetPasswordToken;
+    delete safeUser.resetPasswordExpire;
+    return safeUser;
+};
+
 const register = async(req,res)=>{
     try {
         const {name,email,password} = req.body;
@@ -38,17 +54,20 @@ const register = async(req,res)=>{
         const token = genToken(user._id);
         
         // storing token into cookie
-        res.cookie("token", token, {
-            httpOnly: true
-        });
+        res.cookie("token", token, cookieOptions);
         
         // sending the response
         return res.status(201).json({
             message: "Registration successful",
-            user
+            user: getSafeUser(user)
         });
 
     } catch (error) {
+        if (error.statusCode) {
+            return res.status(error.statusCode).json({
+                message: error.message
+            });
+        }
         return res.status(500).json({
             message: error.message
         });
@@ -85,15 +104,18 @@ const login = async(req,res)=>{
         // generate the token
         const token = genToken(user._id);
 
-         res.cookie("token", token, {
-            httpOnly: true
-        });
+        res.cookie("token", token, cookieOptions);
         // sending the response
         return res.status(200).json({
             message: "Login successful",
-            user
+            user: getSafeUser(user)
         });
     } catch (error) {
+        if (error.statusCode) {
+            return res.status(error.statusCode).json({
+                message: error.message
+            });
+        }
         return res.status(500).json({
             message: error.message
         });
@@ -108,7 +130,9 @@ const logout = async(req,res)=>{
                 message: "Token is not present"
             });
         }
-        res.clearCookie('token').status(200).send('Logged out successfully');
+        res.clearCookie("token", cookieOptions).status(200).json({
+            message: "Logged out successfully"
+        });
     } catch (error) {
         return res.status(500).json({
             message: error.message
@@ -129,18 +153,26 @@ const logout = async(req,res)=>{
 
 // 6.Server check karta hai ki token valid hai aur expired toh nahi, agar sab sahi hai toh password update kar deta hai.
 const forgetPassword = async(req,res)=>{
+    let user;
+
     try {
         const {email} = req.body
-        const user = await User.findOne({email:email})
+        if (!email) {
+            return res.status(400).json({
+                message: "Email is required"
+            });
+        }
+
+        user = await User.findOne({email:email})
         if(!user){
-            return res.status(401).json({
-                message: "user not found"
+            return res.status(200).json({
+                message: "If the account exists, a reset email has been sent"
             });
         }
         // 1. Generate a random token
         const resetToken = crypto.randomBytes(20).toString("hex")
         // 2. Hash token and save in DB (security ke liye)
-        user.resetPasswordToken = crypto.createHash("sha256").update(resetToken).digest("hex"),
+        user.resetPasswordToken = crypto.createHash("sha256").update(resetToken).digest("hex");
         // 3. Expiry Time (10 minutes)
         user.resetPasswordExpire = Date.now() + 10*60*1000;
         await user.save({validateBeforeSave:false});
@@ -154,7 +186,7 @@ const forgetPassword = async(req,res)=>{
             <p>This link is valid for 10 minutes.</p>
         `
         // Nodemailer config (Gmail etc.)
-        const transporter = nodermailer.createTransport({
+        const transporter = nodemailer.createTransport({
             service:'gmail',
             auth:{
                 user:process.env.EMAIL,
@@ -167,14 +199,24 @@ const forgetPassword = async(req,res)=>{
             subject:"Reset Password",
             html:message
         })
-        res.status(200).json({message:`Email sent to ${user.email}`});
+        return res.status(200).json({
+            message: "If the account exists, a reset email has been sent"
+        });
     } catch (error) {
         // Agar email fail ho jaye toh DB se token hata do
-        user.resetPasswordToken = undefined;
-        user.resetPasswordExpire = undefined;
-        await user.save({ validateBeforeSave: false });
+        if (user) {
+            user.resetPasswordToken = undefined;
+            user.resetPasswordExpire = undefined;
+            try {
+                await user.save({ validateBeforeSave: false });
+            } catch (cleanupError) {
+                return res.status(500).json({
+                    message: "Failed to send reset email and clear reset token"
+                });
+            }
+        }
         
-        res.status(500).json({ message: error.message });
+        return res.status(500).json({ message: "Failed to send reset email" });
     }
 }
 
@@ -182,6 +224,16 @@ const forgetPassword = async(req,res)=>{
 const resetPassword = async(req,res)=>{
     try {
         const token = req.params.token
+        const {password} = req.body
+
+        if (!token || !password) {
+            return res.status(400).json({
+                message: "Token and password are required"
+            });
+        }
+
+        validatePassword(password);
+
         // 1. Token jo URL mein aaya hai, usko hash karo (kyunki DB mein hash store hai)
         const resetPasswordToken = crypto.createHash("sha256").update(token).digest("hex");
         // 2. DB mein user find karo jiska token match ho aur expiry time abhi tak valid ho
@@ -194,17 +246,21 @@ const resetPassword = async(req,res)=>{
         }
 
         // 3. Naya password set karo (pehle hash karo bcrypt se)
-        const salt = await bcrypt.genSalt(10)
-        const hashedPassword = await bcrypt.hash(req.body.password,salt)
+        const hashedPassword = await bcrypt.hash(password,10)
          // 4. Token fields ko hata do (kyuki ab kaam ho gaya)
         user.password = hashedPassword;
         user.resetPasswordToken = undefined
         user.resetPasswordExpire = undefined
         await user.save()
 
-        res.status(200).json({message:"Password reset Successful.Please Login"})
+        return res.status(200).json({message:"Password reset successful. Please login"})
     } catch (error) {
-        res.status(500).json({ message: error.message });
+        if (error.statusCode) {
+            return res.status(error.statusCode).json({
+                message: error.message
+            });
+        }
+        return res.status(500).json({ message: error.message });
     }
 }
 module.exports = {register,login,logout,forgetPassword,resetPassword};
