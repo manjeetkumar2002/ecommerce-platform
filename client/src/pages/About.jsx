@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import Footer from '../components/layout/Footer.jsx'
 import Navbar from '../components/layout/Navbar.jsx'
+import Testimonial from '../components/about/Testimonial.jsx'
 import storeImage from '../assets/images/hero.jpg'
 import '../assets/styles/shop.css'
 
@@ -28,6 +29,7 @@ function About() {
           </div>
         </div>
       </main>
+      <Testimonial />
       <Footer />
     </div>
   )

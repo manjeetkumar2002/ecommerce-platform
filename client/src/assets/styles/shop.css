@@ -233,6 +233,72 @@
   text-transform: uppercase;
 }
 
+.testimonial-section {
+  background: var(--surface);
+  padding: 5rem 0;
+}
+
+.testimonial-heading {
+  margin: 0 auto 2.5rem;
+  max-width: 680px;
+}
+
+.testimonial-heading .eyebrow {
+  color: #ff5a36;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.testimonial-heading h2 {
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  margin: 0.65rem 0;
+}
+
+.testimonial-heading p {
+  color: var(--muted);
+}
+
+.testimonial-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  padding: 1.75rem;
+}
+
+.testimonial-stars {
+  color: #ff5a36;
+  letter-spacing: 0.12em;
+  margin-bottom: 1.25rem;
+}
+
+.testimonial-card blockquote {
+  flex: 1;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  margin: 0 0 1.5rem;
+}
+
+.testimonial-card footer {
+  display: flex;
+  flex-direction: column;
+}
+
+.testimonial-card footer strong {
+  font-size: 0.95rem;
+}
+
+.testimonial-card footer span {
+  color: var(--muted);
+  font-size: 0.82rem;
+  margin-top: 0.15rem;
+}
+
 .cart-table,
 .account-card,
 .checkout-card {
