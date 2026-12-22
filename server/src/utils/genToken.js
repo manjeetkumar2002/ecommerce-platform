@@ -1,11 +1,8 @@
 const jwt = require("jsonwebtoken");
 
-const genToken =async (user)=>{
+const genToken =async (userId)=>{
      const payload = {
-        id: user._id,
-        name: user.name,
-        email: user.email,
-        role: user.role
+        userId
     };
 
     const token = jwt.sign(
