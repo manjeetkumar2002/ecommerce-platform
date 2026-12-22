@@ -35,7 +35,7 @@ const register = async(req,res)=>{
         })
         
         // token generating
-        const token = genToken(user);
+        const token = genToken(user._id);
         
         // storing token into cookie
         res.cookie("token", token, {
@@ -83,7 +83,7 @@ const login = async(req,res)=>{
             });
         }
         // generate the token
-        const token = genToken(user);
+        const token = genToken(user._id);
 
          res.cookie("token", token, {
             httpOnly: true
