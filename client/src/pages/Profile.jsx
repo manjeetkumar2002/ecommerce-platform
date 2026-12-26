@@ -1,7 +1,5 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import Footer from '../components/layout/Footer.jsx'
-import Navbar from '../components/layout/Navbar.jsx'
 import '../assets/styles/shop.css'
 
 function Profile() {
@@ -9,7 +7,6 @@ function Profile() {
 
   return (
     <div className="shop-page">
-      <Navbar />
       <main className="page-content"><div className="container">
         <h1 className="fw-bold mb-4">My account</h1>
         <div className="row g-4">
@@ -30,7 +27,6 @@ function Profile() {
           </div>
         </div>
       </div></main>
-      <Footer />
     </div>
   )
 }

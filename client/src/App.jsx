@@ -4,6 +4,7 @@ import Cart from './pages/Cart.jsx'
 import Categories from './pages/Categories.jsx'
 import Checkout from './pages/Checkout.jsx'
 import Contact from './pages/Contact.jsx'
+import ForgotPassword from './pages/ForgotPassword.jsx'
 import Home from './pages/Home.jsx'
 import Login from './pages/Login.jsx'
 import NotFound from './pages/NotFound.jsx'
@@ -16,6 +17,8 @@ import Wishlist from './pages/Wishlist.jsx'
 import { useDispatch, useSelector } from 'react-redux'
 import { isAuth } from './features/auth/authThunk.js'
 import {useEffect} from "react"
+import Navbar from './components/layout/Navbar.jsx'
+import Footer from './components/layout/Footer.jsx'
 function App() {
   const {isAuthenticated} = useSelector(state=>state.auth)
   const dispatch = useDispatch()
@@ -27,6 +30,7 @@ function App() {
   },[])
   return (
     <BrowserRouter>
+      <Navbar />
       <Routes>
         <Route path="/" element={isAuthenticated ? <Home /> : <Navigate to="/login" replace />} />
         <Route path="/products" element={<Products />} />
@@ -41,8 +45,10 @@ function App() {
         <Route path="/profile" element={isAuthenticated ? <Profile /> : <Navigate to="/login" replace />} />
         <Route path="/register" element={isAuthenticated ?  <Navigate to="/" replace />:<Register /> } />
         <Route path="/login" element={isAuthenticated ?  <Navigate to="/" replace />:<Login />} />
+        <Route path="/forgot-password" element={isAuthenticated ? <Navigate to="/" replace /> : <ForgotPassword />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
+      <Footer />
     </BrowserRouter>
   )
 }

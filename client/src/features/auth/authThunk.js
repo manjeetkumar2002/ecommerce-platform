@@ -7,6 +7,20 @@ import api from "../../services/api"
 // POST /api/auth/forget-password
 // PUT  /api/auth/reset-password/:token
 
+export const forgetPassword = createAsyncThunk(
+    "auth/forgetpassword",
+    async (userEmail,{rejectWithValue})=>{
+        try {
+            const response = await api.post("/auth/forget-password",userEmail);
+            return response.data
+        } catch (error) {
+            return rejectWithValue(
+                error?.response?.data?.message || "forget passoword error"
+            )
+        }
+    }
+)
+
 export const isAuth = createAsyncThunk(
     "auth/isAuth",
     async(_,{rejectWithValue})=>{

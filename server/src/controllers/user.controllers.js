@@ -65,16 +65,6 @@ const deleteProfile = async (req, res) => {
     });
   }
 };
-//  address:[
-//         {
-//             street:String,
-//             city:String,
-//             state:String,
-//             zipcode:String,
-//             country:String,
-//             isDefault:Boolean
-//         }
-//     ],
 
 const addAddress = async (req, res) => {
   try {

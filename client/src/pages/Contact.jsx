@@ -1,6 +1,4 @@
 import { useState } from 'react'
-import Footer from '../components/layout/Footer.jsx'
-import Navbar from '../components/layout/Navbar.jsx'
 import '../assets/styles/shop.css'
 
 function Contact() {
@@ -8,7 +6,6 @@ function Contact() {
 
   return (
     <div className="shop-page">
-      <Navbar />
       <main className="page-content">
         <div className="container">
           <div className="row g-5">
@@ -33,7 +30,6 @@ function Contact() {
           </div>
         </div>
       </main>
-      <Footer />
     </div>
   )
 }

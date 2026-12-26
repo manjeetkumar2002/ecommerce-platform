@@ -461,6 +461,44 @@
   font-weight: 800;
 }
 
+.product-pagination {
+  display: flex;
+  justify-content: center;
+  margin-top: 2.5rem;
+}
+
+.product-pagination .pagination {
+  gap: 0.35rem;
+}
+
+.product-pagination .page-link {
+  background: var(--card);
+  border-color: var(--border);
+  border-radius: 0.65rem;
+  color: var(--text);
+  font-weight: 700;
+}
+
+.product-pagination .page-link:hover,
+.product-pagination .page-link:focus {
+  background: var(--surface);
+  border-color: #ff5a36;
+  color: var(--text);
+  box-shadow: none;
+}
+
+.product-pagination .page-item.active .page-link {
+  background: #ff5a36;
+  border-color: #ff5a36;
+  color: #fff;
+}
+
+.product-pagination .page-item.disabled .page-link {
+  background: var(--card);
+  color: var(--muted);
+  opacity: 0.55;
+}
+
 @media (max-width: 767.98px) {
   .page-hero,
   .page-content {

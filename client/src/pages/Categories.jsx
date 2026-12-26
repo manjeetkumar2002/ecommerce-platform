@@ -1,13 +1,10 @@
 import { Link } from 'react-router-dom'
-import Footer from '../components/layout/Footer.jsx'
-import Navbar from '../components/layout/Navbar.jsx'
 import { categories } from '../data/products.js'
 import '../assets/styles/shop.css'
 
 function Categories() {
   return (
     <div className="shop-page">
-      <Navbar />
       <header className="page-hero">
         <div className="container">
           <span className="eyebrow">Find your style</span>
@@ -29,7 +26,6 @@ function Categories() {
           </div>
         </div>
       </main>
-      <Footer />
     </div>
   )
 }

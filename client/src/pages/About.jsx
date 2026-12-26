@@ -1,14 +1,11 @@
 import { Link } from 'react-router-dom'
-import Footer from '../components/layout/Footer.jsx'
-import Navbar from '../components/layout/Navbar.jsx'
 import Testimonial from '../components/about/Testimonial.jsx'
-import storeImage from '../assets/images/hero.jpg'
+import aboutSectionImage from '../assets/images/about-section.png'
 import '../assets/styles/shop.css'
 
 function About() {
   return (
     <div className="shop-page">
-      <Navbar />
       <header className="page-hero">
         <div className="container">
           <span className="eyebrow">Our story</span>
@@ -19,7 +16,13 @@ function About() {
       <main className="page-content">
         <div className="container">
           <div className="row g-5 align-items-center">
-            <div className="col-lg-6"><img className="detail-image" src={storeImage} alt="PixelMart store" /></div>
+            <div className="col-lg-6">
+              <img
+                className="detail-image"
+                src={aboutSectionImage}
+                alt="PixelMart designers working on a clothing collection"
+              />
+            </div>
             <div className="col-lg-6">
               <h2 className="display-5 fw-bold">Considered fashion, made for real days.</h2>
               <p className="text-secondary lead">We bring together modern silhouettes, purposeful fabrics, and a relaxed point of view.</p>
@@ -30,7 +33,6 @@ function About() {
         </div>
       </main>
       <Testimonial />
-      <Footer />
     </div>
   )
 }

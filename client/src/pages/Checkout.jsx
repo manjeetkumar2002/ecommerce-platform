@@ -1,7 +1,5 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import Footer from '../components/layout/Footer.jsx'
-import Navbar from '../components/layout/Navbar.jsx'
 import { formatPrice, products } from '../data/products.js'
 import '../assets/styles/shop.css'
 
@@ -11,13 +9,12 @@ function Checkout() {
 
   if (complete) {
     return (
-      <div className="shop-page"><Navbar /><main className="page-content"><div className="container"><div className="empty-state"><span className="display-4">✓</span><h1>Order confirmed!</h1><p>Thanks for shopping with PixelMart. Your demo order is complete.</p><Link className="primary-action text-decoration-none" to="/orders">View orders</Link></div></div></main><Footer /></div>
+      <div className="shop-page"><main className="page-content"><div className="container"><div className="empty-state"><span className="display-4">✓</span><h1>Order confirmed!</h1><p>Thanks for shopping with PixelMart. Your demo order is complete.</p><Link className="primary-action text-decoration-none" to="/orders">View orders</Link></div></div></main></div>
     )
   }
 
   return (
     <div className="shop-page">
-      <Navbar />
       <main className="page-content">
         <div className="container">
           <h1 className="fw-bold mb-4">Secure checkout</h1>
@@ -54,7 +51,6 @@ function Checkout() {
           </form>
         </div>
       </main>
-      <Footer />
     </div>
   )
 }

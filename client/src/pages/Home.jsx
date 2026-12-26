@@ -1,73 +1,26 @@
 import '../assets/styles/home.css'
-import fashionHero from '../assets/images/fashion-hero.jpg'
-import fashionModel from '../assets/images/fashion-model.jpg'
-import storeImage from '../assets/images/hero.jpg'
+import ourStoryImage from '../assets/images/our-story.png'
 import Hero from '../components/Home/Hero.jsx'
-import Footer from '../components/layout/Footer.jsx'
-import Navbar from '../components/layout/Navbar.jsx'
 import ProductCard from '../components/product/ProductCard.jsx'
 import TrendingProducts from '../components/product/TrendingProducts.jsx'
+import { categories, products as productData } from '../data/products.js'
 
-const products = [
-  {
-    id: 'modern-layered-jacket',
-    image: fashionModel,
-    category: 'Streetwear',
-    name: 'Modern Layered Jacket',
-    price: 79,
-  },
-  {
-    id: 'everyday-comfort-set',
-    image: fashionHero,
-    category: 'Activewear',
-    name: 'Everyday Comfort Set',
-    price: 64,
-  },
-  {
-    id: 'curated-wardrobe-edit',
-    image: storeImage,
-    category: 'Essentials',
-    name: 'Curated Wardrobe Edit',
-    price: 89,
-  },
-  {
-    id: 'statement-weekend-look',
-    image: fashionModel,
-    category: 'Accessories',
-    name: 'Statement Weekend Look',
-    price: 54,
-  },
-]
+const featuredProducts = productData.slice(0, 4)
 
 const featuredCategories = [
-  {
-    name: 'Streetwear',
-    image: fashionModel,
-    alt: 'Modern streetwear collection',
-  },
-  {
-    name: 'Activewear',
-    image: fashionHero,
-    alt: 'Comfortable activewear collection',
-  },
-  {
-    name: 'Essentials',
-    image: storeImage,
-    alt: 'Curated wardrobe essentials',
-  },
-  {
-    name: 'Accessories',
-    image: fashionHero,
-    alt: 'Fashion accessories collection',
-  },
+  ...categories.map((category) => ({
+    name: category.name,
+    image: category.image,
+    alt: `${category.name} collection`,
+  })),
   {
     name: 'Everyday Edit',
-    image: fashionModel,
+    image: productData[4].image,
     alt: 'Everyday fashion edit',
   },
   {
     name: 'New Arrivals',
-    image: storeImage,
+    image: productData[5].image,
     alt: 'New fashion arrivals',
   },
 ]
@@ -75,7 +28,6 @@ const featuredCategories = [
 function Home() {
   return (
     <div className="home-page">
-      <Navbar />
       <main>
         <Hero />
 
@@ -139,7 +91,7 @@ function Home() {
             </div>
 
             <div className="row g-4">
-              {products.map((product) => (
+              {featuredProducts.map((product) => (
                 <div className="col-sm-6 col-lg-3" key={product.name}>
                   <ProductCard {...product} />
                 </div>
@@ -148,12 +100,12 @@ function Home() {
           </div>
         </section>
 
-        <TrendingProducts products={products} />
+        <TrendingProducts products={featuredProducts} />
 
         <section className="story-section">
           <div className="row g-0 align-items-center">
             <div className="col-lg-6">
-              <img src={storeImage} alt="PixelMart fashion store" />
+              <img src={ourStoryImage} alt="PixelMart clothing and accessories collection" />
             </div>
             <div className="col-lg-6">
               <div className="story-content">
@@ -199,7 +151,6 @@ function Home() {
           </div>
         </section>
       </main>
-      <Footer />
     </div>
   )
 }

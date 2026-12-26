@@ -1,7 +1,28 @@
 import '../assets/styles/auth.css'
 import fashionModel from '../assets/images/fashion-model.jpg'
-
+import {useDispatch,useSelector} from "react-redux"
+import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { registerUser } from '../features/auth/authThunk'
 function Register() {
+  const dispatch = useDispatch()
+  const navigate = useNavigate()
+  const {loading,error} = useSelector(state=>state.auth)
+  const [name,setName] = useState("")
+  const [email,setEmail] = useState("")
+  const [password,setPassword] = useState("")
+
+  
+  const handleSubmit = async (e)=>{
+    e.preventDefault()
+    try {
+      const result = await dispatch(registerUser({name,email,password}))
+      console.log("Register successfull ",result)
+      navigate("/")
+    } catch (error) {
+      console.log(error)
+    }
+  }
   return (
     <main className="register-split-page">
       <section className="register-form-panel">
@@ -27,6 +48,7 @@ function Register() {
                 className="form-control"
                 id="name"
                 placeholder="Enter your full name"
+                onChange={(e)=>setName(e.target.value)}
               />
             </div>
 
@@ -39,6 +61,7 @@ function Register() {
                 className="form-control"
                 id="email"
                 placeholder="Enter your email"
+                onChange={(e)=>setEmail(e.target.value)}
               />
             </div>
 
@@ -51,10 +74,11 @@ function Register() {
                 className="form-control"
                 id="password"
                 placeholder="Create a password"
+                onChange={(e)=>setPassword(e.target.value)}
               />
             </div>
 
-            <button type="submit" className="btn register-submit w-100">
+            <button onClick={handleSubmit} type="submit" className="btn register-submit w-100">
               Sign Up
             </button>
           </form>

@@ -1,6 +1,4 @@
 import { Link } from 'react-router-dom'
-import Footer from '../components/layout/Footer.jsx'
-import Navbar from '../components/layout/Navbar.jsx'
 import { formatPrice, products } from '../data/products.js'
 import '../assets/styles/shop.css'
 
@@ -12,7 +10,6 @@ function Orders() {
 
   return (
     <div className="shop-page">
-      <Navbar />
       <main className="page-content"><div className="container">
         <div className="d-flex justify-content-between align-items-end mb-4"><div><span className="eyebrow">Your account</span><h1 className="fw-bold">Order history</h1></div><Link to="/profile" className="btn btn-outline-dark">Account settings</Link></div>
         <div className="d-grid gap-3">
@@ -26,7 +23,6 @@ function Orders() {
           ))}
         </div>
       </div></main>
-      <Footer />
     </div>
   )
 }

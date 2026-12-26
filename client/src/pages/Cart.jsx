@@ -1,7 +1,5 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import Footer from '../components/layout/Footer.jsx'
-import Navbar from '../components/layout/Navbar.jsx'
 import { formatPrice, products } from '../data/products.js'
 import '../assets/styles/shop.css'
 
@@ -24,7 +22,6 @@ function Cart() {
 
   return (
     <div className="shop-page">
-      <Navbar />
       <header className="page-hero">
         <div className="container"><h1>Your cart.</h1><p>Review your pieces before heading to checkout.</p></div>
       </header>
@@ -71,7 +68,6 @@ function Cart() {
           )}
         </div>
       </main>
-      <Footer />
     </div>
   )
 }

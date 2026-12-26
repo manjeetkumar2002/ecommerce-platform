@@ -2,7 +2,7 @@ import '../assets/styles/auth.css'
 import { loginUser } from '../features/auth/authThunk'
 import {useDispatch,useSelector} from "react-redux"
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 function Login() {
   const dispatch = useDispatch()
   const navigate = useNavigate()
@@ -21,6 +21,7 @@ function Login() {
       console.log(error)
     }
   }
+  
   return (
     <main className="auth-page auth-page--login d-flex align-items-center py-5">
       <div className="container">
@@ -72,7 +73,7 @@ function Login() {
                         Remember me
                       </label>
                     </div>
-                    <a href="/forgot-password">Forgot password?</a>
+                    <Link to="/forgot-password">Forgot password?</Link>
                   </div>
 
                   <button disabled={loading} type="submit" className="btn btn-danger w-100">

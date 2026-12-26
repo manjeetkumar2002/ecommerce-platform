@@ -1,7 +1,5 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import Footer from '../components/layout/Footer.jsx'
-import Navbar from '../components/layout/Navbar.jsx'
 import ProductCard from '../components/product/ProductCard.jsx'
 import { products } from '../data/products.js'
 import '../assets/styles/shop.css'
@@ -12,7 +10,6 @@ function Wishlist() {
 
   return (
     <div className="shop-page">
-      <Navbar />
       <header className="page-hero"><div className="container"><h1>Your wishlist.</h1><p>All the pieces you are saving for later.</p></div></header>
       <main className="page-content">
         <div className="container">
@@ -27,7 +24,6 @@ function Wishlist() {
           )}
         </div>
       </main>
-      <Footer />
     </div>
   )
 }

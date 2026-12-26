@@ -1,15 +1,16 @@
 import { useMemo, useState } from 'react'
-import Navbar from '../components/layout/Navbar.jsx'
-import Footer from '../components/layout/Footer.jsx'
 import ProductCard from '../components/product/ProductCard.jsx'
 import { products } from '../data/products.js'
 import '../assets/styles/shop.css'
+
+const PRODUCTS_PER_PAGE = 9
 
 function Products() {
   const [category, setCategory] = useState('All')
   const [sort, setSort] = useState('featured')
   const [search, setSearch] = useState('')
   const [wishlist, setWishlist] = useState([])
+  const [page, setPage] = useState(1)
 
   const visibleProducts = useMemo(() => {
     const filtered = products.filter((product) => {
@@ -26,6 +27,12 @@ function Products() {
     })
   }, [category, search, sort])
 
+  const pageCount = Math.ceil(visibleProducts.length / PRODUCTS_PER_PAGE)
+  const paginatedProducts = visibleProducts.slice(
+    (page - 1) * PRODUCTS_PER_PAGE,
+    page * PRODUCTS_PER_PAGE,
+  )
+
   const toggleWishlist = (id) => {
     setWishlist((current) =>
       current.includes(id) ? current.filter((item) => item !== id) : [...current, id],
@@ -34,7 +41,6 @@ function Products() {
 
   return (
     <div className="shop-page">
-      <Navbar />
       <header className="page-hero">
         <div className="container">
           <span className="eyebrow">The latest edit</span>
@@ -54,11 +60,21 @@ function Products() {
                 className="form-control"
                 type="search"
                 value={search}
-                onChange={(event) => setSearch(event.target.value)}
+                onChange={(event) => {
+                  setSearch(event.target.value)
+                  setPage(1)
+                }}
                 placeholder="Search products..."
                 aria-label="Search products"
               />
-              <select className="form-select" value={sort} onChange={(event) => setSort(event.target.value)}>
+              <select
+                className="form-select"
+                value={sort}
+                onChange={(event) => {
+                  setSort(event.target.value)
+                  setPage(1)
+                }}
+              >
                 <option value="featured">Featured</option>
                 <option value="price-low">Price: Low to high</option>
                 <option value="price-high">Price: High to low</option>
@@ -79,7 +95,10 @@ function Products() {
                       name="category"
                       id={`category-${item}`}
                       checked={category === item}
-                      onChange={() => setCategory(item)}
+                      onChange={() => {
+                        setCategory(item)
+                        setPage(1)
+                      }}
                     />
                     <label className="form-check-label" htmlFor={`category-${item}`}>{item}</label>
                   </div>
@@ -90,7 +109,7 @@ function Products() {
             <div className="col-lg-9">
               {visibleProducts.length ? (
                 <div className="row g-4">
-                  {visibleProducts.map((product) => (
+                  {paginatedProducts.map((product) => (
                     <div className="col-sm-6 col-xl-4" key={product.id}>
                       <ProductCard
                         {...product}
@@ -106,11 +125,55 @@ function Products() {
                   <p>Try a different search or category.</p>
                 </div>
               )}
+
+              {pageCount > 1 && (
+                <nav className="product-pagination" aria-label="Product pages">
+                  <ul className="pagination">
+                    <li className={`page-item ${page === 1 ? 'disabled' : ''}`}>
+                      <button
+                        type="button"
+                        className="page-link"
+                        onClick={() => setPage((current) => Math.max(1, current - 1))}
+                        disabled={page === 1}
+                        aria-label="Previous page"
+                      >
+                        Previous
+                      </button>
+                    </li>
+                    {Array.from({ length: pageCount }, (_, index) => index + 1).map((pageNumber) => (
+                      <li
+                        className={`page-item ${page === pageNumber ? 'active' : ''}`}
+                        key={pageNumber}
+                      >
+                        <button
+                          type="button"
+                          className="page-link"
+                          onClick={() => setPage(pageNumber)}
+                          aria-current={page === pageNumber ? 'page' : undefined}
+                          aria-label={`Page ${pageNumber}`}
+                        >
+                          {pageNumber}
+                        </button>
+                      </li>
+                    ))}
+                    <li className={`page-item ${page === pageCount ? 'disabled' : ''}`}>
+                      <button
+                        type="button"
+                        className="page-link"
+                        onClick={() => setPage((current) => Math.min(pageCount, current + 1))}
+                        disabled={page === pageCount}
+                        aria-label="Next page"
+                      >
+                        Next
+                      </button>
+                    </li>
+                  </ul>
+                </nav>
+              )}
             </div>
           </div>
         </div>
       </main>
-      <Footer />
     </div>
   )
 }
