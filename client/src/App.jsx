@@ -13,6 +13,7 @@ import ProductDetails from './pages/ProductDetails.jsx'
 import Products from './pages/Products.jsx'
 import Profile from './pages/Profile.jsx'
 import Register from './pages/Register.jsx'
+import ResetPassword from './pages/ResetPassword.jsx'
 import Wishlist from './pages/Wishlist.jsx'
 import { useDispatch, useSelector } from 'react-redux'
 import { isAuth } from './features/auth/authThunk.js'
@@ -46,6 +47,7 @@ function App() {
         <Route path="/register" element={isAuthenticated ?  <Navigate to="/" replace />:<Register /> } />
         <Route path="/login" element={isAuthenticated ?  <Navigate to="/" replace />:<Login />} />
         <Route path="/forgot-password" element={isAuthenticated ? <Navigate to="/" replace /> : <ForgotPassword />} />
+        <Route path="/reset-password/:token" element={isAuthenticated ? <Navigate to="/" replace /> : <ResetPassword />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
       <Footer />

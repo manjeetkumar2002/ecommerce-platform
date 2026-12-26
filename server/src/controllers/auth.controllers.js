@@ -164,7 +164,7 @@ const logout = async(req,res)=>{
 // and sends the original token to the user's email.
 const forgetPassword = async(req,res)=>{
     let user;
-
+    
     try {
         const {email} = req.body
         if (!email) {

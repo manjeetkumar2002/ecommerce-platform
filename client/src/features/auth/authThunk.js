@@ -11,12 +11,30 @@ export const forgetPassword = createAsyncThunk(
     "auth/forgetpassword",
     async (userEmail,{rejectWithValue})=>{
         try {
-            const response = await api.post("/auth/forget-password",userEmail);
+            const response = await api.post("/auth/forget-password", {
+                email: userEmail
+            });
             return response.data
         } catch (error) {
             return rejectWithValue(
                 error?.response?.data?.message || "forget passoword error"
             )
+        }
+    }
+)
+
+export const resetPassword = createAsyncThunk(
+    "auth/resetPassword",
+    async ({ token, password }, { rejectWithValue }) => {
+        try {
+            const response = await api.put(`/auth/reset-password/${token}`, {
+                password
+            });
+            return response.data;
+        } catch (error) {
+            return rejectWithValue(
+                error?.response?.data?.message || "Password reset failed"
+            );
         }
     }
 )
