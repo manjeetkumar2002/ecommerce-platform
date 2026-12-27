@@ -24,10 +24,18 @@ export const addItemToCart = (req,res)=>{
 
 }
 
-export const removeItemFromCart=(req,res)=>{
+export const removeFromCart=(req,res)=>{
 
 }
 
 export const clearCart=(req,res)=>{
 
+}
+
+module.exports = {
+    getCart,
+    changeItemQuantity,
+    addItemToCart,
+    removeFromCart,
+    clearCart
 }
