@@ -203,7 +203,11 @@ const getProductById = async (req, res) => {
       });
     }
 
-    const product = await Product.findById(id);
+    const product = await Product.findByIdAndUpdate(
+        id,
+        { $inc: { views: 1 } },
+        { new: true }
+    );
 
     if (!product) {
       return res.status(404).json({
@@ -367,6 +371,24 @@ const deleteProductById = async (req, res) => {
   }
 };
 
+const getTrendingProducts = async(req,res)=>{
+  try {
+      const trendingProducts = Product.find({ isActive: true })
+      .sort({ soldCount: -1, views: -1 })
+      .limit(10);
+
+      return res.status(200).json({
+        success:true,
+        message:"Trending products fetch successfully",
+        products:trendingProducts
+      })
+  } catch (error) {
+     return res.status(500).json({
+      success: false,
+      message: "Internal Server Error"
+    });
+  }
+}
 module.exports = {
   createProduct,
   getAllProducts,
@@ -374,5 +396,6 @@ module.exports = {
   searchProduct,
   getProductById,
   updateProductById,
-  deleteProductById
+  deleteProductById,
+  getTrendingProducts
 };

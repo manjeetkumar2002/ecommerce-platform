@@ -7,7 +7,8 @@ const {
   searchProduct,
   getProductById,
   updateProductById,
-  deleteProductById
+  deleteProductById,
+  getTrendingProducts
 } = require("../controllers/product.controllers.js");
 
 const productRouter = express.Router();
@@ -19,5 +20,5 @@ productRouter.get("/search", searchProduct);
 productRouter.get("/:id", getProductById);
 productRouter.put("/:id", userMiddleware, updateProductById);
 productRouter.delete("/:id", userMiddleware, deleteProductById);
-
+productRouter.get('/trending',getTrendingProducts)
 module.exports = productRouter;
