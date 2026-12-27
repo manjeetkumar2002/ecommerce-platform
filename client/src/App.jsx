@@ -21,7 +21,7 @@ import {useEffect} from "react"
 import Navbar from './components/layout/Navbar.jsx'
 import Footer from './components/layout/Footer.jsx'
 function App() {
-  const {isAuthenticated} = useSelector(state=>state.auth)
+  const {isAuthenticated, loading} = useSelector(state=>state.auth)
   const dispatch = useDispatch()
   function checkAuth(){
     dispatch(isAuth())
@@ -29,6 +29,11 @@ function App() {
   useEffect(()=>{
     checkAuth()
   },[])
+
+  if (loading) {
+    return <div className="d-flex justify-content-center p-5">Loading...</div>
+  }
+
   return (
     <BrowserRouter>
       <Navbar />

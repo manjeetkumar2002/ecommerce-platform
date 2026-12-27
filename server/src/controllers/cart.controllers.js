@@ -1,6 +1,6 @@
 export const getCart = (req,res)=>{
     try {
-        const user = req.body
+        const user = req.user
         if(!user){
             return res.status(400).json({
                 message:"Authentication is required"

@@ -2,7 +2,7 @@ import { useTheme } from '../../context/useTheme.js'
 import profileAvatar from '../../assets/images/profile-avatar.svg'
 import { useDispatch } from 'react-redux'
 import { logoutUser } from '../../features/auth/authThunk.js'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 function Navbar() {
   const { theme, toggleTheme } = useTheme()
   const navigate = useNavigate()
@@ -201,9 +201,9 @@ function Navbar() {
                 </button>
                 <ul className="dropdown-menu dropdown-menu-end profile-dropdown-menu">
                   <li>
-                    <a className="dropdown-item" href="/profile">
+                    <Link className="dropdown-item" to="/profile">
                       Profile
-                    </a>
+                    </Link>
                   </li>
                   <li>
                     <hr className="dropdown-divider" />
