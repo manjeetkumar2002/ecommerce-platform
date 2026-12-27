@@ -8,6 +8,7 @@ const cookieParser = require("cookie-parser");
 const productRouter = require("./src/routes/product.routes.js");
 const cors = require("cors");
 const userRouter = require("./src/routes/user.routes.js");
+const cartRouter = require("./src/routes/cart.routes.js");
 app.use(cors({
     origin:"http://localhost:5173",
     credentials:true
@@ -18,6 +19,7 @@ app.use(express.json());
 app.use('/api/auth',authRouter);
 app.use("/api/products",productRouter)
 app.use("/api/user",userRouter)
+app.use("/api/cart",cartRouter)
 const initializeConnection = async ()=>{
     await connectDB();
     app.listen(PORT,()=>{
