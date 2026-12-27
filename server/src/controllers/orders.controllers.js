@@ -7,7 +7,12 @@ export const placeOrder = async(req,res)=>{
 }
 
 export const getUserOrders = (req,res)=>{
-
+    try {
+        const user =  req.body
+        
+    } catch (error) {
+        
+    }
 }
 
 export const getUserOrderById = (req,res)=>{
